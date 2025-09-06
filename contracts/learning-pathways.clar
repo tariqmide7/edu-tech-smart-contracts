@@ -128,7 +128,7 @@
         duration-seconds: duration-seconds,
         max-students: max-students,
         current-students: u0,
-        created-at: block-height,
+        created-at: stacks-block-height,
         is-active: true,
         difficulty-level: difficulty-level,
         category: category
@@ -170,9 +170,9 @@
       {
         student: tx-sender,
         course-id: course-id,
-        enrolled-at: block-height,
+        enrolled-at: stacks-block-height,
         progress-percentage: u0,
-        last-activity: block-height,
+        last-activity: stacks-block-height,
         status: "enrolled",
         completion-date: none,
         final-score: none
@@ -224,9 +224,9 @@
       { enrollment-id: enrollment-id }
       (merge enrollment {
         progress-percentage: progress-percentage,
-        last-activity: block-height,
+        last-activity: stacks-block-height,
         status: (if (>= progress-percentage u100) "completed" "in-progress"),
-        completion-date: (if (>= progress-percentage u100) (some block-height) none),
+        completion-date: (if (>= progress-percentage u100) (some stacks-block-height) none),
         final-score: (if (>= progress-percentage u100) (some performance-score) none)
       })
     )
@@ -236,7 +236,7 @@
       (map-set progress-milestones
         { student: student, course-id: course-id, milestone: progress-percentage }
         {
-          reached-at: block-height,
+          reached-at: stacks-block-height,
           performance-score: performance-score,
           feedback: feedback
         }
@@ -276,7 +276,7 @@
         achievement-type: achievement-type,
         title: title,
         description: description,
-        earned-at: block-height,
+        earned-at: stacks-block-height,
         points: points
       }
     )
